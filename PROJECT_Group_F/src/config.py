@@ -19,8 +19,8 @@ PRODUCT = "dashboard.qmd"  # "dashboard.qmd" (Option A) or "graphs.qmd" (Option 
 RAW_FILE = RAW_DIR / "formal_wages.csv"
 PROCESSED_FILE = PROCESSED_DIR / "formal_wages_cleaned.csv"
 
-# EXAMPLE settings: the fuel series to analyse, with the labels readers see.
-# A dictionary keeps codes and labels together, so a label is typed only once.
+# Dataset settings used throughout the project
+# Keeping names here avoids repeating them in analysis and visualisation code
 DEMOGRAPHIC_COLUMNS = ["sex", "ethnicity", "age"]
 
 WAGE_COLUMN = "wages_median"

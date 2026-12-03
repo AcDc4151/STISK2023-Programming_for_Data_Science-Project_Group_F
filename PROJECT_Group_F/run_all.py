@@ -17,7 +17,7 @@ import matplotlib
 matplotlib.use("Agg")  # draw figures to files without opening windows
 
 import fetch_data
-from src import analyse, clean, config, load_check, visualise
+from src import clean, config, load_check, analyse, visualise
 
 
 def log(stage: str, rows: int) -> None:
@@ -38,13 +38,13 @@ def main(render: bool = True) -> None:
     load_check.stop_if_failed(checks)
     print(f"{'data checks passed':<34} {len(checks):>8} of {len(checks)}")
 
-    prices = clean.clean(raw)
+    wages = clean.clean(raw)
     config.PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
-    prices.to_csv(config.PROCESSED_FILE, index=False)
-    log("cleaned (one row per date and fuel)", len(prices))
+    wages.to_csv(config.PROCESSED_FILE, index=False)
+    log("cleaned wage dataset", len(wages))
 
     # Stage 4: analysis tables and headline numbers.
-    changes = analyse.weekly_changes(prices)
+    changes = analyse.weekly_changes(wages)
     frequency = analyse.change_frequency(changes)
     size = analyse.change_size(changes)
     changes.to_csv(config.TABLES_DIR / "weekly_changes.csv", index=False)
@@ -53,14 +53,14 @@ def main(render: bool = True) -> None:
     log("table weekly_changes", len(changes))
     log("table change_frequency (years)", len(frequency))
     log("table change_size (fuels)", len(size))
-    numbers = analyse.headline(prices)
+    numbers = analyse.headline(wages)
     numbers["correlation"] = analyse.change_correlation(changes, "RON97", "Diesel (Peninsular)")
     (config.TABLES_DIR / "headline.json").write_text(json.dumps(numbers, indent=2) + "\n", encoding="utf-8")
 
     # Stage 5: graphs, saved as PNG files. The product page draws the same graphs
     # by calling the same functions, so the page and these files always agree.
     figures = {
-        "price_trend": visualise.plot_price_trend(prices),
+        "price_trend": visualise.plot_price_trend(wages),
         "change_frequency": visualise.plot_change_frequency(frequency),
         "change_distribution": visualise.plot_change_distribution(changes, "RON97"),
     }
