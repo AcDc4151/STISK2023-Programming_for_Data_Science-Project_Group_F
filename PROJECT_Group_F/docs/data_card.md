@@ -18,7 +18,7 @@ The dataset is published by DOSM through the data.gov.my catalogue. Our analysis
 
 ## 3. Coverage
 
-- Time period: January 2022 to June 2026 (for the downloaded CSV).
+- Time period: January 2022 to June 2026.
 - Frequency: Monthly.
 - Number of rows: 972.
 - Number of columns: 6.
