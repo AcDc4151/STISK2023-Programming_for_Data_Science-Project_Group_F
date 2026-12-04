@@ -16,3 +16,7 @@ product/*_files/
 # README preview files
 README.html
 README_files/
+
+# Documentation preview files
+docs/decision_log.html
+docs/decision_log_files/
