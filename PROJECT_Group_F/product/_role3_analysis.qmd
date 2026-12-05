@@ -1,0 +1,39 @@
+```{python}
+#| include: false
+# Role 3 section (owner: HENG JING HOE). Included by graphs.qmd with:
+#   {{< include _role3_analysis.qmd >}}
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd().parent))  # the project folder, so that `src` can be imported
+
+from src import analyse, clean
+from src import visualise as vz
+
+wages = clean.read_processed()
+n3 = analyse.headline(wages)
+f3 = analyse.findings(wages)
+conclusion3 = analyse.conclusion(wages)
+```
+
+## Male monthly medians were higher than female, but the two distributions overlap
+
+```{python}
+#| label: fig-gender-box
+#| fig-cap: "Distribution of monthly median wages by sex, formal sector, Malaysian citizens. The vertical axis does not start at zero. Source: DOSM via data.gov.my (CC BY 4.0)."
+#| fig-alt: "Two box plots with one point per month. The male box and median sit slightly higher than the female box and median. The two boxes overlap widely, and the female box is a little taller."
+fig = vz.plot_gender_wage_box(analyse.gender_monthly(wages))
+```
+
+The middle monthly value was `{python} n3["male_box_median"]` for men and `{python} n3["female_box_median"]` for women. The boxes overlap: much of their spread reflects wages rising over time. Each point is a national monthly median, not a worker.
+
+## What this shows
+
+1. `{python} f3[0]`
+2. `{python} f3[1]`
+3. `{python} f3[2]`
+4. `{python} f3[3]`
+
+## Conclusion
+
+`{python} conclusion3`
