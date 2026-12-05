@@ -1,0 +1,25 @@
+result,analyse_py,independent,match
+overall: months,54.0,54.0,True
+overall: latest median,3000.0,3000.0,True
+"overall: % change, same month",21.0654,21.0654,True
+overall: slope per year,136.2676,136.2676,True
+male: mean_rm,2777.59,2777.59,True
+male: median_rm,2794.5,2794.5,True
+male: std_rm,197.44,197.44,True
+male: min_rm,2400.0,2400.0,True
+male: q1_rm,2627.0,2627.0,True
+male: q3_rm,2900.0,2900.0,True
+male: max_rm,3167.0,3167.0,True
+female: mean_rm,2692.17,2692.17,True
+female: median_rm,2700.0,2700.0,True
+female: std_rm,212.61,212.61,True
+female: min_rm,2318.0,2318.0,True
+female: q1_rm,2504.5,2504.5,True
+female: q3_rm,2823.0,2823.0,True
+female: max_rm,3120.0,3120.0,True
+gap: median RM,95.5,95.5,True
+gap: median %,3.3645,3.3645,True
+gap: months male higher,54.0,54.0,True
+male-female r (levels),0.9942,0.9942,True
+"age 20-24: typical median, 2026",1927.0,1927.0,True
+"age 25-29: typical median, 2026",2622.5,2622.5,True
