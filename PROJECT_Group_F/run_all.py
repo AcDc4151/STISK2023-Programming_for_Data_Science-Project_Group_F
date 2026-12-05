@@ -5,10 +5,8 @@
 
 Each stage reads the previous stage's output and nothing is edited by hand, so anyone
 with this folder gets the same results. Keep this file short: the work happens in src/.
-EXAMPLE stages below: change the function calls to match your own src/ modules.
 """
 
-import json
 import subprocess
 import sys
 
@@ -17,7 +15,7 @@ import matplotlib
 matplotlib.use("Agg")  # draw figures to files without opening windows
 
 import fetch_data
-from src import clean, config, load_check, analyse, visualise
+from src import analyse, clean, config, load_check, verify, visualise
 
 
 def log(stage: str, rows: int) -> None:
@@ -43,26 +41,19 @@ def main(render: bool = True) -> None:
     wages.to_csv(config.PROCESSED_FILE, index=False)
     log("cleaned wage dataset", len(wages))
 
-    # Stage 4: analysis tables and headline numbers.
-    changes = analyse.weekly_changes(wages)
-    frequency = analyse.change_frequency(changes)
-    size = analyse.change_size(changes)
-    changes.to_csv(config.TABLES_DIR / "weekly_changes.csv", index=False)
-    frequency.to_csv(config.TABLES_DIR / "change_frequency.csv")  # the index (year) is part of the table
-    size.to_csv(config.TABLES_DIR / "change_size.csv")  # the index (fuel) is part of the table
-    log("table weekly_changes", len(changes))
-    log("table change_frequency (years)", len(frequency))
-    log("table change_size (fuels)", len(size))
-    numbers = analyse.headline(wages)
-    numbers["correlation"] = analyse.change_correlation(changes, "RON97", "Diesel (Peninsular)")
-    (config.TABLES_DIR / "headline.json").write_text(json.dumps(numbers, indent=2) + "\n", encoding="utf-8")
+    # Stage 4: analysis tables, findings, and an independent check of the key numbers.
+    tables = analyse.save_analysis(wages)
+    for name, table in tables.items():
+        log(f"table {name}", len(table))
+    verification = verify.verify_results(wages)
+    verification.to_csv(config.TABLES_DIR / "verification.csv", index=False)
+    print(f"{'results verified':<34} {len(verification):>8} of {len(verification)}")
 
     # Stage 5: graphs, saved as PNG files. The product page draws the same graphs
     # by calling the same functions, so the page and these files always agree.
     figures = {
-        "price_trend": visualise.plot_price_trend(wages),
-        "change_frequency": visualise.plot_change_frequency(frequency),
-        "change_distribution": visualise.plot_change_distribution(changes, "RON97"),
+        "graph3_gender_wage_box": visualise.plot_gender_wage_box(analyse.gender_monthly(wages)),
+        # Add Graphs 1, 2, 4 and 5 here.
     }
     for name, fig in figures.items():
         visualise.save_figure(fig, config.FIGURES_DIR / f"{name}.png")
