@@ -15,7 +15,7 @@ FIGURES_DIR = ROOT / "outputs" / "figures"
 PRODUCT_DIR = ROOT / "product"
 
 # Your project
-PRODUCT = "dashboard.qmd"  # "dashboard.qmd" (Option A) or "graphs.qmd" (Option B); delete the other file
+PRODUCT = "graphs.qmd"  # "dashboard.qmd" (Option A) or "graphs.qmd" (Option B); delete the other file
 RAW_FILE = RAW_DIR / "formal_wages.csv"
 PROCESSED_FILE = PROCESSED_DIR / "formal_wages_cleaned.csv"
 
