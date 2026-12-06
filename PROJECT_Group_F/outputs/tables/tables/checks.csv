@@ -1,0 +1,8 @@
+check,passed
+All expected columns are present,True
+Required fields contain no missing values,True
+Dates follow YYYY-MM-DD format,True
+Dates are valid first-day-of-month dates,True
+Demographic categories contain expected values,True
+No duplicate demographic records for the same month,True
+Employee counts and median wages are positive,True
