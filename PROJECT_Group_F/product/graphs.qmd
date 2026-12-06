@@ -1,0 +1,65 @@
+---
+title: "Wage Trends and Salary Differences in Malaysia's Formal Sector"
+subtitle: "For a final-year student preparing to enter formal employment"
+author: "Group F, STISK2023"
+format:
+  html:
+    embed-resources: true
+    fig-align: center
+execute:
+  echo: false
+jupyter: python3
+---
+
+```{python}
+#| include: false
+# OPTION B: GRAPH PAGE. Run `python run_all.py` first. This page reads the processed data
+# and calls the same analysis and graph functions as run_all.py, so it always agrees with outputs/.
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd().parent))  # the project folder, so that `src` can be imported
+
+from src import analyse, clean, config
+from src import visualise as vz
+
+wages = clean.read_processed()
+n = analyse.headline(wages)          # key numbers, already formatted as text
+found = analyse.findings(wages)      # four findings, each with a number
+conclusion = analyse.conclusion(wages)
+source = json.loads((config.RAW_DIR / "MANIFEST.json").read_text(encoding="utf-8"))["files"]["formal_wages.csv"]
+```
+
+**Key numbers.** The overall median monthly wage of formal-sector employees `{python} n["change_word"]` from `{python} n["start_wage"]` in `{python} n["start_month"]` to `{python} n["latest_wage"]` in `{python} n["latest_month"]` (`{python} n["change_pct"]`, before inflation). The male median was higher than the female median in `{python} n["male_higher"]` months, with a typical gap of `{python} n["gap_rm"]` (`{python} n["gap_pct"]` of the male median).
+
+<!-- TEAM: Graphs 1, 2, 4 and 5 go here, one section each, in the same format as Graph 3 below
+     (heading that states the finding, graph with fig-cap and fig-alt, one or two sentences with numbers).
+     Their data tables are ready in src/analyse.py; see the comment at the end of src/visualise.py. -->
+
+## Male monthly medians were higher than female, but the two distributions overlap
+
+```{python}
+#| label: fig-gender-box
+#| fig-cap: "Distribution of monthly median wages by sex, formal sector, Malaysian citizens. The vertical axis does not start at zero. Source: DOSM via data.gov.my (CC BY 4.0)."
+#| fig-alt: "Two box plots with one point per month. The male box and median sit slightly higher than the female box and median. The two boxes overlap widely, and the female box is a little taller."
+# Assign the figure to a name (fig = ...). Quarto then shows it once.
+fig = vz.plot_gender_wage_box(analyse.gender_monthly(wages))
+```
+
+The middle monthly value was `{python} n["male_box_median"]` for men and `{python} n["female_box_median"]` for women. The boxes overlap: much of their spread reflects wages rising over time. Each point is a national monthly median, not a worker.
+
+## What this shows
+
+1. `{python} found[0]`
+2. `{python} found[1]`
+3. `{python} found[2]`
+4. `{python} found[3]`
+
+## Conclusion
+
+`{python} conclusion`
+
+## About the data
+
+Monthly formal sector wages by sex, ethnicity and age, `{python} source["publisher"]`, licence `{python} source["licence"]`, downloaded on `{python} source["retrieved_at_utc"][:10]` from the [data.gov.my catalogue](https://data.gov.my/data-catalogue/formal_wages). One row is the number of formal employees and their median monthly wage (RM) for one month and one demographic group. The data cover Malaysian citizens in the formal sector, January 2022 to June 2026, so they do not describe informal or self-employed workers. Wages are not adjusted for inflation, the latest 15 months may be revised, and the data show patterns, not causes. The data card in `docs/` lists every check, cleaning decision and limitation.
