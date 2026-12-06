@@ -1,9 +1,9 @@
 """Stage 5: graphs. Each function takes a table and returns a Matplotlib Figure.
 
-Every member owns one graph function: write your name on it. save_figure is shared.
+Every member owns one graph function: write your name on it. save_figure and the
+shared styles below are used by all graphs.
 A figure has axis labels and units but no title: the title, which states the finding,
-goes on the dashboard card or the graph page, where it can be checked against the numbers.
-EXAMPLE code below: rewrite it for your own data.
+goes on the graph page, where it can be checked against the numbers.
 """
 
 from pathlib import Path
@@ -12,16 +12,20 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
+from matplotlib.ticker import FuncFormatter
 
 from src import config
 
 sns.set_theme(style="whitegrid", palette="colorblind")
 
-# One colour and one line style per fuel, used in every graph, so a reader learns them once.
-# Line styles mean the graphs can still be read without colour.
-COLOURS = dict(zip(config.FUELS.values(), sns.color_palette("colorblind", len(config.FUELS))))
-LINE_STYLES = dict(zip(config.FUELS.values(), ["-", "--", "-.", ":"]))
-HATCHES = ["", "//", ".."]
+# One colour, marker, line style and hatch per sex, used in every graph, so a reader
+# learns them once and the graphs can still be read without colour.
+SEXES = config.GROUP_ORDER["sex"]
+SEX_LABELS = {"male": "Male", "female": "Female"}
+SEX_COLOURS = {"male": sns.color_palette("colorblind")[0], "female": sns.color_palette("colorblind")[4]}
+SEX_MARKERS = {"male": "o", "female": "^"}
+SEX_LINE_STYLES = {"male": "-", "female": "--"}
+SEX_HATCHES = {"male": "", "female": "//"}
 
 
 def save_figure(fig: plt.Figure, path: Path, dpi: int = 200) -> Path:
@@ -35,44 +39,46 @@ def save_figure(fig: plt.Figure, path: Path, dpi: int = 200) -> Path:
     return path
 
 
-def plot_price_trend(prices: pd.DataFrame) -> plt.Figure:
-    """Trend (owner: <name>): price per litre of each fuel at every announcement."""
-    fig, ax = plt.subplots(figsize=(10, 4))
-    for fuel, group in prices.groupby("fuel", observed=True):
-        ax.plot(group["date"], group["price_rm"], drawstyle="steps-post",  # a price holds until the next announcement
-                color=COLOURS[fuel], linestyle=LINE_STYLES[fuel], linewidth=1.8, label=fuel)
-    ax.set_xlabel("")
-    ax.set_ylabel("RM per litre")
-    ax.set_ylim(bottom=0)
-    ax.legend(loc="upper left", frameon=True)
+# ---------------------------------------------------------------- Graph 3
+
+def plot_gender_wage_box(monthly: pd.DataFrame) -> plt.Figure:
+    """Graph 3, distribution (owner: HENG JING HOE): monthly median wages by sex.
+
+    monthly is the table from analyse.gender_monthly: one row per month and sex.
+    Every month is also drawn as a point, so the reader sees what is inside each box.
+    """
+    groups = [monthly.loc[monthly["sex"] == sex, config.WAGE_COLUMN].to_numpy() for sex in SEXES]
+    positions = np.arange(1, len(SEXES) + 1)
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    boxes = ax.boxplot(groups, positions=positions, widths=0.5, patch_artist=True,
+                       showfliers=False,  # every value is already drawn as a point below
+                       medianprops={"color": "black", "linewidth": 2.2})
+
+    rng = np.random.default_rng(42)  # fixed seed: the same picture on every run
+    for sex, position, values, box in zip(SEXES, positions, groups, boxes["boxes"]):
+        box.set_facecolor((*SEX_COLOURS[sex], 0.30))
+        box.set_edgecolor(SEX_COLOURS[sex])
+        box.set_linewidth(1.5)
+        box.set_hatch(SEX_HATCHES[sex])
+        sideways = position + rng.uniform(-0.17, 0.17, values.size)  # spread points that overlap
+        ax.scatter(sideways, values, marker=SEX_MARKERS[sex], s=24, color=SEX_COLOURS[sex],
+                   edgecolor="black", linewidth=0.4, zorder=3)
+        median = np.median(values)
+        ax.annotate(f"Median\nRM{median:,.2f}".replace(".00", ""), xy=(position + 0.26, median),
+                    xytext=(6, 0), textcoords="offset points", va="center", fontsize=10)
+
+    ax.set_xticks(positions, [f"{SEX_LABELS[sex]}\n({values.size} months)" for sex, values in zip(SEXES, groups)])
+    ax.set_xlim(0.5, len(SEXES) + 0.75)
+    ax.set_ylabel("Monthly median wage (RM, not inflation-adjusted)")
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:,.0f}"))
+    ax.grid(axis="x", visible=False)
+    ax.text(0.0, -0.17, "Note: the vertical axis does not start at zero. Each point is one month's national median.",
+            transform=ax.transAxes, fontsize=9)
     return fig
 
 
-def plot_change_frequency(frequency: pd.DataFrame) -> plt.Figure:
-    """Comparison (owner: <name>): % of announcements in each year with a price change, by fuel."""
-    data = frequency.reset_index().melt(id_vars="year", var_name="fuel", value_name="percent")
-    data = data[data["fuel"].isin(config.MAIN_FUELS)]
-    fig, ax = plt.subplots(figsize=(8, 4))
-    sns.barplot(data=data, x="year", y="percent", hue="fuel", hue_order=config.MAIN_FUELS,
-                palette=COLOURS, ax=ax)
-    for bars, hatch in zip(ax.containers, HATCHES):  # patterns, so the fuels differ without colour
-        for bar in bars:
-            bar.set_hatch(hatch)
-            bar.set_edgecolor("white")
-    ax.set_xlabel("")
-    ax.set_ylabel("% of announcements with a change")
-    ax.set_ylim(0, 100)
-    ax.legend(title=None, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncols=3, frameon=False)
-    return fig
-
-
-def plot_change_distribution(changes: pd.DataFrame, fuel: str) -> plt.Figure:
-    """Distribution (owner: <name>): sizes of one fuel's price changes, leaving out weeks with no change."""
-    moved = changes.loc[(changes["fuel"] == fuel) & (changes["direction"] != "no change"), "change_sen"]
-    bins = np.arange(moved.min() - 0.5, moved.max() + 1.5)  # one bar per whole sen
-    fig, ax = plt.subplots(figsize=(7, 4))
-    ax.hist(moved, bins=bins, color=COLOURS[fuel], edgecolor="white")
-    ax.axvline(0, color="black", linewidth=1)  # rises to the right, falls to the left
-    ax.set_xlabel(f"Change in the {fuel} price at one announcement (sen per litre)")
-    ax.set_ylabel("Number of announcements")
-    return fig
+# ---------------------------------------------------------------- Graphs 1, 2, 4 and 5
+# Each owner adds one plot_* function here. Matching tables are ready in src/analyse.py:
+#   Graph 1: gender_monthly(wages)      Graph 2: gap_by_year(wages, same_months_only=True)
+#   Graph 4: age_summary(wages)         Graph 5: age_year_table(wages)
