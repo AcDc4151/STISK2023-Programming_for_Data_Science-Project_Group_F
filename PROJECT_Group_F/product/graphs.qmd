@@ -49,6 +49,13 @@ fig = vz.plot_gender_wage_box(analyse.gender_monthly(wages))
 
 The middle monthly value was `{python} n["male_box_median"]` for men and `{python} n["female_box_median"]` for women. The boxes overlap: much of their spread reflects wages rising over time. Each point is a national monthly median, not a worker.
 
+## Median wages rise across early and mid-career ages, peaking at 45–49
+
+```{python}
+#| label: fig-age-median-wages
+#| fig-cap: "Median monthly wages by age group, formal sector, Malaysian citizens (latest year). The 45–49 age group is highlighted as the peak earning bracket. Source: DOSM via data.gov.my (CC BY 4.0)."
+#| fig-alt: "Horizontal bar chart of median monthly wages across eleven age groups from below 20 to 65 and over. Wages climb steadily from the youngest group to a highlighted peak at ages 45–49, before tapering off in older age brackets."
+fig = vz.plot_age_median_wages(analyse.age_summary(wages))
 ## What this shows
 
 1. `{python} found[0]`

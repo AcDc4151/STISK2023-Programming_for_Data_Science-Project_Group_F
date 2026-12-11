@@ -82,3 +82,41 @@ def plot_gender_wage_box(monthly: pd.DataFrame) -> plt.Figure:
 # Each owner adds one plot_* function here. Matching tables are ready in src/analyse.py:
 #   Graph 1: gender_monthly(wages)      Graph 2: gap_by_year(wages, same_months_only=True)
 #   Graph 4: age_summary(wages)         Graph 5: age_year_table(wages)
+
+# ---------------------------------------------------------------- Graph 4
+
+def plot_age_median_wages(age_df: pd.DataFrame) -> plt.Figure:
+    """Graph 4, comparison (owner: NAJMEE KAYEM): median monthly wages by age group.
+
+    age_df is the table from analyse.age_summary: one row per age group for the latest year.
+    The peak age group is highlighted so the mid-career earnings peak stands out immediately.
+    """
+    age_order = config.GROUP_ORDER["age"]
+    df = age_df.reset_index() if "age" not in age_df.columns else age_df.copy()
+    ordered = df.set_index("age").reindex(age_order).dropna(subset=["median_rm"]).reset_index()
+
+    labels = [
+        "Below 20" if age == "below_20" else ("65 & above" if age == "65_above" else age)
+        for age in ordered["age"]
+    ]
+    base_colour = sns.color_palette("colorblind")[0]
+    peak_colour = sns.color_palette("colorblind")[1]
+    peak_index = ordered["median_rm"].idxmax()
+    colours = [peak_colour if idx == peak_index else base_colour for idx in range(len(ordered))]
+
+    fig, ax = plt.subplots(figsize=(8, 5.5))
+    bars = ax.barh(labels, ordered["median_rm"], color=colours, edgecolor="black", linewidth=0.8, height=0.65)
+
+    for bar in bars:
+        width = bar.get_width()
+        ax.annotate(f"RM{width:,.0f}", xy=(width, bar.get_y() + bar.get_height() / 2),
+                    xytext=(6, 0), textcoords="offset points", va="center", ha="left", fontsize=9.5)
+
+    ax.set_xlim(0, ordered["median_rm"].max() * 1.18)
+    ax.set_xlabel("Monthly median wage (RM, not inflation-adjusted)")
+    ax.set_ylabel("Age group (years)")
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:,.0f}"))
+    ax.grid(axis="y", visible=False)
+    ax.text(0.0, -0.14, "Note: highlighted bar marks the peak age group (45-49). Values show the median across available months.",
+            transform=ax.transAxes, fontsize=9)
+    return fig

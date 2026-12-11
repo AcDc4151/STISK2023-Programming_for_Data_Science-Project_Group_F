@@ -53,7 +53,8 @@ def main(render: bool = True) -> None:
     # by calling the same functions, so the page and these files always agree.
     figures = {
         "graph3_gender_wage_box": visualise.plot_gender_wage_box(analyse.gender_monthly(wages)),
-        # Add Graphs 1, 2, 4 and 5 here.
+        "graph4_age_median_wages": visualise.plot_age_median_wages(analyse.age_summary(wages)),
+        # Add Graphs 1, 2, and 5 here.
     }
     for name, fig in figures.items():
         visualise.save_figure(fig, config.FIGURES_DIR / f"{name}.png")
