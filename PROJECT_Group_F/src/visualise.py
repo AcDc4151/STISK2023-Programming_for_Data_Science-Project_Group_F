@@ -87,33 +87,50 @@ def plot_gender_wage_box(monthly: pd.DataFrame) -> plt.Figure:
 def plot_gender_gap_by_year(gap_df: pd.DataFrame) -> plt.Figure:
     """Graph 2, comparison (owner: DING LEE ROU):
     yearly median wage gap between male and female employees.
+
+    gap_df is the table from analyse.gap_by_year(...).
+    Bars show the median wage gap (male - female) for each year.
     """
 
-    fig, ax = plt.subplots(figsize=(8, 4))
-    
+    fig, ax = plt.subplots(figsize=(8, 5))
+
     bars = ax.bar(
         gap_df.index.astype(str),
         gap_df["gap_median_rm"],
         color=sns.color_palette("colorblind")[0],
-        edgecolor="black"
+        edgecolor="black",
+        linewidth=0.8
     )
+
     for bar in bars:
         height = bar.get_height()
         ax.annotate(
             f"RM{height:,.0f}",
-            xy=(bar.get_x() + bar.get_width()/2, height),
+            xy=(bar.get_x() + bar.get_width() / 2, height),
             xytext=(0, 5),
             textcoords="offset points",
             ha="center",
+            va="bottom",
             fontsize=9
         )
 
-    ax.set_title(
-        "Gender wage gap narrowed from 2022 to 2026"
-    )
+    ax.set_title("Gender wage gap narrowed from 2022 to 2026")
     ax.set_xlabel("Year")
-    ax.set_ylabel("Median wage gap (RM)")
+    ax.set_ylabel("Median wage gap (male - female, RM)")
+
+    # Bar charts should start at zero.
     ax.set_ylim(bottom=0)
+    ax.yaxis.set_major_formatter(
+        FuncFormatter(lambda value, _: f"{value:,.0f}")
+    )
+    ax.text(
+        0.0,
+        -0.15,
+        "Note: 2026 includes January to June only.",
+        transform=ax.transAxes,
+        fontsize=9
+    )
+
     return fig
 
 # ---------------------------------------------------------------- Graph 4
