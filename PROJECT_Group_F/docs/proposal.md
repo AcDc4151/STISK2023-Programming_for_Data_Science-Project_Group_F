@@ -70,21 +70,21 @@ B, graph page
 
 | Graph or panel | Kind (trend, comparison, distribution, relationship) | Question it answers | Owner |
 |---|---|---|---|
-| 1. Overall median monthly wage over time               | Trend (line chart)                                                     | Q1                    | 	Ho Jia Syuen        |
-| 2. Male and female median monthly wage over time                                                | Trend (line chart)                                                                       | Q2                                                                                 | Ding Lee Rou                   |
-| 3. Gender wage gap (%) by year                                                | Comparison (bar chart)                                                                       | Q2                                                                                 | Heng Jing Hoe                               |
-| 4. Distribution of monthly median wages by sex                                                                        | Distribution (box plot)                                                                                    | Q2                                                                                                                               | 	Najmee Kayem                                            |
-| 5. Male vs female monthly median wage                                                                        | Relationship (scatter Plot)                                                                                    | Q2                                                                                                                                | Choh Sim Yen                                            |
+| 1. Median Monthly Wage Trends by Gender               | Trend (Line chart)                                                     | Q1                    | 	HO JIA SYUEN        |
+| 2. Gender Wage Gap by Year                                                | Comparison (Bar chart)                                                                       | Q2                                                                                 | DING LEE ROU                   |
+| 3. - Distribution of Monthly Median Wages by Gender                                                | Distribution (Box plot)                                                                       | Q2                                                                                 | HENG JING HOE                               |
+| 4. - Median Monthly Wages Across Age Groups                                                                        | Comparison (Horizontal Bar Chart)                                                                                    | Q2                                                                                                                               | 	NAJMEE KAYEM                                            |
+| 5. Wage Trends Across Age Groups and Years                                                                        | Two Categories (Heatmap)                                                                                    | Q2                                                                                                                                | CHOH SIM YEN                                            |
 
 ## 6. Roles
 
 | Member | Matric | Role (1–5) | Stage they review | Graph or panel they own |
 |---|---|---|---|---|
-| Ho Jia Syuen       | 312523       | 1. Data Lead           | Data collection and validation                  | Graph 1                        |
-| Ding Lee Rou                   | 311102       | 2. Cleaning Lead           | Data cleaning and analysis                  | Graph 2                        |
-| Heng Jing Hoe                               | 312472       | 3. Analysis Lead           | Visualisation and presentation                  | Graph 3                        |
-| Najmee Kayem                                            | 297154       | 4. Graphs Lead           | Code testing and documentation                  | Graph 4                        |
-| Choh Sim Yen                                             | 310681       | 5. Product Lead           | Final integration and quality checking                  | Graph 5                        |
+| HO JIA SYUEN       | 312523       | 1. Data Lead           | Data collection and validation                  | Graph 1                        |
+| DING LEE ROU                   | 311102       | 2. Cleaning Lead           | Data cleaning and analysis                  | Graph 2                        |
+| HENG JING HOE                               | 312472       | 3. Analysis Lead           | Visualisation and presentation                  | Graph 3                        |
+| NAJMEE KAYEM                                            | 297154       | 4. Graphs Lead           | Code testing and documentation                  | Graph 4                        |
+| CHOH SIM YEN                                             | 310681       | 5. Product Lead           | Final integration and quality checking                  | Graph 5                        |
 
 
 - How the team communicates, and where the shared code lives:

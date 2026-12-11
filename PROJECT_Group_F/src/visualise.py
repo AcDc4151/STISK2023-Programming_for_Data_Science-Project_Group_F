@@ -83,6 +83,39 @@ def plot_gender_wage_box(monthly: pd.DataFrame) -> plt.Figure:
 #   Graph 1: gender_monthly(wages)      Graph 2: gap_by_year(wages, same_months_only=True)
 #   Graph 4: age_summary(wages)         Graph 5: age_year_table(wages)
 
+# ---------------------------------------------------------------- Graph 2
+def plot_gender_gap_by_year(gap_df: pd.DataFrame) -> plt.Figure:
+    """Graph 2, comparison (owner: DING LEE ROU):
+    yearly median wage gap between male and female employees.
+    """
+
+    fig, ax = plt.subplots(figsize=(8, 4))
+    
+    bars = ax.bar(
+        gap_df.index.astype(str),
+        gap_df["gap_median_rm"],
+        color=sns.color_palette("colorblind")[0],
+        edgecolor="black"
+    )
+    for bar in bars:
+        height = bar.get_height()
+        ax.annotate(
+            f"RM{height:,.0f}",
+            xy=(bar.get_x() + bar.get_width()/2, height),
+            xytext=(0, 5),
+            textcoords="offset points",
+            ha="center",
+            fontsize=9
+        )
+
+    ax.set_title(
+        "Gender wage gap narrowed from 2022 to 2026"
+    )
+    ax.set_xlabel("Year")
+    ax.set_ylabel("Median wage gap (RM)")
+    ax.set_ylim(bottom=0)
+    return fig
+
 # ---------------------------------------------------------------- Graph 4
 
 def plot_age_median_wages(age_df: pd.DataFrame) -> plt.Figure:
