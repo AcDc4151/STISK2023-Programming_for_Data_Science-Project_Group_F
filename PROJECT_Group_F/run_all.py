@@ -55,7 +55,8 @@ def main(render: bool = True) -> None:
         "graph2_gender_gap_by_year": visualise.plot_gender_gap_by_year(analyse.gap_by_year(wages, same_months_only=True)),
         "graph3_gender_wage_box": visualise.plot_gender_wage_box(analyse.gender_monthly(wages)),
         "graph4_age_median_wages": visualise.plot_age_median_wages(analyse.age_summary(wages)),
-        # Add Graphs 1 and 5 here.
+        "graph5_age_year_heatmap": visualise.plot_age_year_heatmap(analyse.age_year_table(wages, same_months_only=True)),
+        # Add Graphs 1
     }
     for name, fig in figures.items():
         visualise.save_figure(fig, config.FIGURES_DIR / f"{name}.png")

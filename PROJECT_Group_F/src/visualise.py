@@ -170,3 +170,73 @@ def plot_age_median_wages(age_df: pd.DataFrame) -> plt.Figure:
     ax.text(0.0, -0.14, "Note: highlighted bar marks the peak age group (45-49). Values show the median across available months.",
             transform=ax.transAxes, fontsize=9)
     return fig
+
+# ---------------------------------------------------------------- Graph 5
+
+def plot_age_year_heatmap(age_table: pd.DataFrame) -> plt.Figure:
+    """Graph 5, heatmap (owner: CHOH SIM YEN): monthly median wages
+    by age group and year.
+
+    age_table is the table from analyse.age_year_table: age groups as
+    rows and years as columns, using comparable months across years.
+    Darker colours represent higher wages.
+    """
+
+    if age_table.empty:
+        raise ValueError("Age-year wage table is empty.")
+
+    # Follow the age group order defined in config.py.
+    age_order = config.GROUP_ORDER["age"]
+    ordered = age_table.reindex(age_order).dropna(how="all")
+    ordered = ordered.sort_index(axis=1)
+
+    if ordered.empty:
+        raise ValueError("No matching age groups are available.")
+
+    values = ordered.to_numpy(dtype=float, na_value=np.nan)
+
+    if not np.isfinite(values).any():
+        raise ValueError("No valid wage values are available.")
+
+    # Use the same age group labels as Graph 4.
+    labels = [
+        "Below 20" if age == "below_20" else
+        ("65 & above" if age == "65_above" else age)
+        for age in ordered.index
+    ]
+
+    fig, ax = plt.subplots(figsize=(9, 6.5))
+
+    # A sequential colour palette represents increasing wage values.
+    sns.heatmap(
+        ordered,
+        annot=True,
+        fmt=",.1f",
+        cmap="YlGnBu",
+        linewidths=0.8,
+        linecolor="white",
+        annot_kws={"fontsize": 9},
+        cbar_kws={"label": "Median wage (RM)"},
+        ax=ax
+    )
+
+    ax.set_title("Monthly median wages by age group and year")
+    ax.set_xlabel("Year")
+    ax.set_ylabel("Age group (years)")
+
+    ax.set_xticklabels(ordered.columns, rotation=0)
+    ax.set_yticklabels(labels, rotation=0)
+
+    ax.text(
+        0.0,
+        -0.15,
+        "Note: Each cell shows the median of monthly median wages "
+        "across comparable months.\n"
+        "Wages are not inflation-adjusted.",
+        transform=ax.transAxes,
+        fontsize=9
+    )
+
+    fig.tight_layout()
+
+    return fig
