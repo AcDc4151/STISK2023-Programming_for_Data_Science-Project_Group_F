@@ -322,12 +322,23 @@ def findings(wages: pd.DataFrame) -> list[str]:
     """Four short findings, each with a number."""
     n = headline(wages)
     return [
-        f"The overall median {n['change_word']} from {n['start_wage']} ({n['start_month']}) to "
-        f"{n['latest_wage']} ({n['latest_month']}), {n['change_pct']}, before inflation.",
-        f"December exceeded November in {n['december']} years (median difference {n['december_jump']}).",
-        f"The male median was higher in {n['male_higher']} months; typical gap {n['gap_rm']} ({n['gap_pct']}).",
-        f"{n['period_months']} gap: {n['first_gap_rm']} in {n['first_year']}, {n['latest_gap_rm']} in "
-        f"{n['latest_year']} ({n['gap_direction']}; may be revised).",
+        f"The overall median monthly wage {n['change_word']} from "
+        f"{n['start_wage']} ({n['start_month']}) to "
+        f"{n['latest_wage']} ({n['latest_month']}), "
+        f"{n['change_pct']}, before inflation adjustment.",
+
+        f"From {n['period_months']} {n['latest_year']}, the typical monthly "
+        f"median wage was {n['age_20_24']} for employees aged 20–24 "
+        f"and {n['age_25_29']} for those aged 25–29.",
+
+        f"The male median wage was higher than the female median wage "
+        f"in {n['male_higher']} months, with a typical gap of "
+        f"{n['gap_rm']} ({n['gap_pct']}).",
+
+        f"The {n['period_months']} median gender wage gap was "
+        f"{n['first_gap_rm']} in {n['first_year']} and "
+        f"{n['latest_gap_rm']} in {n['latest_year']} "
+        f"({n['gap_direction']}, subject to revision).",
     ]
 
 
@@ -335,15 +346,34 @@ def conclusion(wages: pd.DataFrame) -> str:
     """The overall conclusion, written for the user named in the proposal."""
     n = headline(wages)
     compare = gender_comparison(wages)
+
     if compare["months_male_higher"] == compare["months"]:
-        gender_sentence = "The male median was above the female median in every month."
+        gender_sentence = (
+            "The male median wage was higher than the female "
+            "median wage in every month."
+        )
     else:
-        gender_sentence = f"The male median was above the female median in {n['male_higher']} months."
+        gender_sentence = (
+            f"The male median wage was higher than the female "
+            f"median wage in {n['male_higher']} months."
+        )
+
     return (
-        f"Reference points for a final-year student ({n['period_months']} {n['latest_year']}, typical "
-        f"monthly median): {n['age_20_24']} at ages 20-24 and {n['age_25_29']} at ages 25-29, against "
-        f"{n['latest_period_typical']} for all ages. {gender_sentence} These are national patterns, not "
-        f"causes or personal predictions; data from {n['revised_from']} may be revised."
+        f"Overall, the median monthly wage {n['change_word']} from "
+        f"{n['start_wage']} in {n['start_month']} to "
+        f"{n['latest_wage']} in {n['latest_month']}, "
+        f"a change of {n['change_pct']} before inflation adjustment. "
+        f"{gender_sentence} "
+        f"For final-year students preparing to enter formal employment, "
+        f"the typical monthly median wages from {n['period_months']} "
+        f"{n['latest_year']} were {n['age_20_24']} for ages 20–24 "
+        f"and {n['age_25_29']} for ages 25–29, compared with "
+        f"{n['latest_period_typical']} for all ages. "
+        f"Students can use these figures as reference points when "
+        f"evaluating job offers and setting realistic salary expectations. "
+        f"These national figures cannot guarantee individual starting "
+        f"salaries or establish causal relationships. Data from "
+        f"{n['revised_from']} may be revised."
     )
 
 
