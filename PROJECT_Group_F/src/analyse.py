@@ -3,7 +3,7 @@
 Owner: HENG JING HOE (role 3, Analysis Lead).  Reviewer: NAJMEE KAYEM (role 4).
 
 RQ1: How have median monthly wages in Malaysia's formal sector changed from 2022 to 2026?
-RQ2: What are the differences in median monthly wages between male and female formal employees?
+RQ2: How do median monthly wages in Malaysia's formal sector differ by gender and age group?
 
 Each row of the data is already a national median for one month and one group. So a
 "typical monthly median" below means the median of those monthly values. It is NOT the

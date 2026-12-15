@@ -33,9 +33,7 @@ source = json.loads((config.RAW_DIR / "MANIFEST.json").read_text(encoding="utf-8
 
 **Key numbers.** The overall median monthly wage of formal-sector employees `{python} n["change_word"]` from `{python} n["start_wage"]` in `{python} n["start_month"]` to `{python} n["latest_wage"]` in `{python} n["latest_month"]` (`{python} n["change_pct"]`, before inflation). The male median was higher than the female median in `{python} n["male_higher"]` months, with a typical gap of `{python} n["gap_rm"]` (`{python} n["gap_pct"]` of the male median).
 
-<!-- TEAM: Graphs 1, 2, 4 and 5 go here, one section each, in the same format as Graph 3 below
-     (heading that states the finding, graph with fig-cap and fig-alt, one or two sentences with numbers).
-     Their data tables are ready in src/analyse.py; see the comment at the end of src/visualise.py. -->
+<!-- Graphs 1 and 2 will be inserted here. -->
 
 ## Male monthly medians were higher than female, but the two distributions overlap
 
