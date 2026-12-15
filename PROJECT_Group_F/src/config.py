@@ -1,7 +1,5 @@
-"""Paths and settings shared by every module.
-
-Keep the folder paths as they are. Change the settings under "Your project" for your data.
-Everything marked EXAMPLE belongs to the fuel-price example and should be replaced.
+"""Project paths and configuration settings for the analysis
+of monthly formal-sector wages in Malaysia.
 """
 
 from pathlib import Path
