@@ -86,7 +86,7 @@ def plot_gender_gap_by_year(gap_df: pd.DataFrame) -> plt.Figure:
     ax.text(
         0.0,
         -0.15,
-        "Note: 2026 includes January to June only.",
+        "Note: All years use January to June data to ensure comparability with 2026.",
         transform=ax.transAxes,
         fontsize=9
     )
