@@ -47,6 +47,7 @@ fig = vz.plot_gender_wage_box(analyse.gender_monthly(wages))
 
 The middle monthly value was `{python} n["male_box_median"]` for men and `{python} n["female_box_median"]` for women. The boxes overlap: much of their spread reflects wages rising over time. Each point is a national monthly median, not a worker.
 
+
 ## Median wages rise across early and mid-career ages, peaking at 45–49
 
 ```{python}
@@ -55,16 +56,18 @@ The middle monthly value was `{python} n["male_box_median"]` for men and `{pytho
 #| fig-alt: "Horizontal bar chart of median monthly wages across eleven age groups from below 20 to 65 and over. Wages climb steadily from the youngest group to a highlighted peak at ages 45–49, before tapering off in older age brackets."
 fig = vz.plot_age_median_wages(analyse.age_summary(wages))
 ```
-## Median wages increased across all age groups between 2022 and 2026
+
+
+## Median wages increased across all age groups between `{python} n["first_year"]` and `{python} n["latest_year"]`
 
 ```{python}
 #| label: fig-age-year-heatmap
-#| fig-cap: "Median monthly wages by age group and year, formal sector, Malaysian citizens. Each cell shows the median of monthly median wages from January to June of each year to ensure comparable periods. Darker colours indicate higher wages. Source: DOSM via data.gov.my (CC BY 4.0)."
-#| fig-alt: "Heatmap showing monthly median wages across eleven age groups from 2022 to 2026. Colours become darker over time for most age groups, indicating higher wages. In 2026, employees aged 45–49 recorded the highest wage of RM4,050, while those below 20 recorded the lowest at RM1,700."
+#| fig-cap: "Median monthly wages by age group and year, formal sector, Malaysian citizens. Each cell shows the median of monthly median wages across comparable months. Darker colours indicate higher wages. Source: DOSM via data.gov.my (CC BY 4.0)."
+#| fig-alt: "Heatmap showing monthly median wages across age groups and years. Wages generally increase over time, with middle-aged employees recording higher wages than younger employees."
 fig = vz.plot_age_year_heatmap(analyse.age_year_table(wages, same_months_only=True))
 ```
 
-Between 2022 and 2026, median wages for employees aged 20–24 increased from RM1,500 to RM1,927 (28.5%), while those aged 25–29 increased from RM2,200 to RM2,622.50 (19.2%). These figures provide useful wage benchmarks for final-year students entering formal employment, although individual starting salaries may vary.
+From `{python} n["period_months"]` `{python} n["latest_year"]`, the typical monthly median wage was `{python} n["age_20_24"]` for employees aged 20–24 and `{python} n["age_25_29"]` for those aged 25–29. These figures provide useful wage benchmarks for final-year students preparing to enter formal employment.
 
 ## What this shows
 
