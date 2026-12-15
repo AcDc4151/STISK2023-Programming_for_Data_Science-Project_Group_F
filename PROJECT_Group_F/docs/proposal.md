@@ -1,8 +1,6 @@
 # Project proposal (Checkpoint 1)
 
-Team ID: Group F. Submitted on `<date>` (due on day 3 of week 1). One page is enough. The instructor replies within two working days: **Approved**, **Revise** (resubmit within two days) or **Not approved**. While you wait, download your data and start the checks.
 
-Before submitting, make sure one member has downloaded the data and opened it in pandas: a dataset you have not opened is not ready to propose.
 
 ## 1. Working title
 
@@ -14,18 +12,18 @@ Analysis of Wage Trends and Salary Differences Across Demographic Groups in Mala
 
 User: a final-year university student in Malaysia who is getting ready to enter formal employment.
 
-Decision: What monthly wage to treat as a realistic expectation for formal-sector work, based on how the typical (median) wage has moved since 2022 and on whether the typical wages of men and women differ.
+Decision: What monthly wage to treat as a realistic expectation for formal-sector employment, based on how median monthly wages have changed since 2022 and how they differ by gender and age group.
   
 
-## 3. Questions (two)
+## 3. Questions
 
 <!-- Each question must be answerable with your data and must not ask "why" or "what causes".
      Good: "Which states had the largest rise in median rent between 2019 and 2024?"
      Not answerable: "Why are rents rising?"
      Keep them small enough to answer in three weeks. -->
 
-1. How have median monthly wages in Malaysia's formal sector changed from 2022 to 2026 ?
-2. What are the differences in median monthly wages between male and female formal employees ?
+1. How have median monthly wages in Malaysia's formal sector changed from 2022 to 2026?
+2. How do median monthly wages in Malaysia's formal sector differ by gender and age group?
 
 ## 4. Data
 
@@ -39,42 +37,65 @@ Decision: What monthly wage to treat as a realistic expectation for formal-secto
   1. Each row is broken down by at most one demographic category. For example, the dataset does not provide combined information for female employees of a specific ethnic group and age group.
   2. The latest 15 months of data may be revised when more complete EPF and SOCSO contribution records become available.
   3. Employee counts are rounded to the nearest hundred until December 2025, which may affect exact comparisons of employee numbers.
-- Personal data check: does the data contain names, IC numbers, phone numbers, addresses or anything else about identifiable people? `<yes / no>`. If yes, how will you remove it?  
+- Personal data check: does the data contain names, IC numbers, phone numbers, addresses or anything else about identifiable people?  
 No. The dataset contains aggregated statistical information and does not include names, IC numbers, phone numbers or personal addresses. We will use only group-level information and will not attempt to identify individuals.
 
 ## 5. Product
 
-- Option chosen: **A, dashboard** / **B, graph page**  
-B, graph page
-- A sketch of the layout (a photo of a hand drawing is fine) showing where each graph or value box goes, and the question each one answers.
+- Option chosen: **B, graph page**
 - Proposed layout sketch:
 
+---
+            WAGE TRENDS AND SALARY DIFFERENCES IN MALAYSIA'S
+                              FORMAL SECTOR
+                        January 2022 – June 2026
+---------------------------------------------------------------
+```
 
--------------------------------------------------
-   -------------------------------------------------------
-   MALAYSIA FORMAL SECTOR WAGES, JAN 2022 - JUN 2026
-   Key numbers (2 sentences, all calculated by code)
--------------------------------------------------------
+ KEY NUMBERS
+ Overall wage trends and gender wage differences        Q1 & Q2
+```
+---------------------------------------------------------------
+```
+ GRAPH 1: Median Monthly Wage Trends by Gender
+          Line Chart                                    Q1 & Q2
 
- GRAPH 1  Overall median wage over time (line)     -> Q1
- GRAPH 2  Male vs female median wage over time (line) -> Q2
- GRAPH 3  Gender wage gap (%) by year (bar)         -> Q2
- GRAPH 4  Spread of monthly median wages by sex (box plot) -> Q2
- GRAPH 5  Male vs female monthly median wage (scatter) -> Q2
--------------------------------------------------------
+ GRAPH 2: Gender Wage Gap by Year
+          Bar Chart (RM)                                  Q2
 
- About the data: source, licence, download date, limits
--------------------------------------------------------
+ GRAPH 3: Distribution of Monthly Median Wages by Gender
+          Box Plot                                        Q2
 
--------------------------------------------------
+ GRAPH 4: Median Monthly Wages by Age Group
+          Horizontal Bar Chart                            Q2
+
+ GRAPH 5: Wage Trends Across Age Groups and Years
+          Heatmap                                       Q1 & Q2
+```
+---------------------------------------------------------------
+```
+ WHAT THIS SHOWS
+ Four key numerical findings                            Q1 & Q2
+
+ CONCLUSION
+ Wage benchmarks for final-year university students
+
+ ABOUT THE DATA
+ Data source, licence, download date and limitations
+```
+---------------------------------------------------------------
+
+Each graph will include a descriptive heading, figure caption, alternative text and numerical interpretation.
+
+---------------------------------------------------------------
 
 | Graph or panel | Kind (trend, comparison, distribution, relationship) | Question it answers | Owner |
 |---|---|---|---|
-| 1. Median Monthly Wage Trends by Gender               | Trend (Line chart)                                                     | Q1                    | 	HO JIA SYUEN        |
+| 1. Median Monthly Wage Trends by Gender               | Trend (Line chart)                                                     | Q1 & Q2                   | 	HO JIA SYUEN        |
 | 2. Gender Wage Gap by Year                                                | Comparison (Bar chart)                                                                       | Q2                                                                                 | DING LEE ROU                   |
-| 3. - Distribution of Monthly Median Wages by Gender                                                | Distribution (Box plot)                                                                       | Q2                                                                                 | HENG JING HOE                               |
-| 4. - Median Monthly Wages Across Age Groups                                                                        | Comparison (Horizontal Bar Chart)                                                                                    | Q2                                                                                                                               | 	NAJMEE KAYEM                                            |
-| 5. Wage Trends Across Age Groups and Years                                                                        | Two Categories (Heatmap)                                                                                    | Q2                                                                                                                                | CHOH SIM YEN                                            |
+| 3. Distribution of Monthly Median Wages by Gender                                                | Distribution (Box plot)                                                                       | Q2                                                                                 | HENG JING HOE                               |
+| 4. Median Monthly Wages Across Age Groups                                                                        | Comparison (Horizontal Bar Chart)                                                                                    | Q2                                                                                                                               | 	NAJMEE KAYEM                                            |
+| 5. Wage Trends Across Age Groups and Years                                                                        | Two Categories (Heatmap)                                                                                    | Q1 & Q2                                                                                                                                | CHOH SIM YEN                                            |
 
 ## 6. Roles
 
@@ -88,4 +109,4 @@ B, graph page
 
 
 - How the team communicates, and where the shared code lives:
--WhatsApp for discussions, task updates and progress tracking. The shared code will be stored in the team's GitHub repository using the provided project starter kit. Each member will contribute to their assigned tasks and review the work before the final submission.
+- WhatsApp for discussions, task updates and progress tracking. The shared code will be stored in the team's GitHub repository using the provided project starter kit. Each member will contribute to their assigned tasks and review the work before the final submission.
