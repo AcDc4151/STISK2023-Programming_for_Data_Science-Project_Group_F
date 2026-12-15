@@ -66,10 +66,26 @@ The middle monthly value was `{python} n["male_box_median"]` for men and `{pytho
 
 ```{python}
 #| label: fig-age-median-wages
-#| fig-cap: "Median monthly wages by age group, formal sector, Malaysian citizens (latest year). The 45–49 age group is highlighted as the peak earning bracket. Source: DOSM via data.gov.my (CC BY 4.0)."
-#| fig-alt: "Horizontal bar chart of median monthly wages across eleven age groups from below 20 to 65 and over. Wages climb steadily from the youngest group to a highlighted peak at ages 45–49, before tapering off in older age brackets."
-fig = vz.plot_age_median_wages(analyse.age_summary(wages))
+#| fig-cap: "Median monthly wages by age group among Malaysian citizens employed in the formal sector for the latest available period. Age groups are displayed in ascending order, with the highest median wage highlighted. Source: DOSM via data.gov.my (CC BY 4.0)."
+#| fig-alt: "Horizontal bar chart showing median monthly wages across age groups. Wages increase from the youngest age group to a highlighted peak among middle-aged employees before decreasing across older age groups."
+
+age_summary_df = analyse.age_summary(wages)
+
+peak_age = age_summary_df["median_rm"].idxmax()
+peak_wage = age_summary_df["median_rm"].max()
+youngest_wage = age_summary_df.loc["below_20", "median_rm"]
+oldest_wage = age_summary_df.loc["65_above", "median_rm"]
+
+peak_wage_text = analyse.rm(peak_wage)
+youngest_wage_text = analyse.rm(youngest_wage)
+oldest_wage_text = analyse.rm(oldest_wage)
+wage_difference = analyse.rm(peak_wage - youngest_wage)
+wage_ratio = f"{peak_wage / youngest_wage:.2f}"
+
+fig = vz.plot_age_median_wages(age_summary_df)
 ```
+
+From `{python} n["period_months"]` `{python} n["latest_year"]`, typical monthly median wages increased across age groups from `{python} youngest_wage_text` for employees below 20 to a peak of `{python} peak_wage_text` for those aged `{python} peak_age`, before declining to `{python} oldest_wage_text` for employees aged 65 and above. The peak wage was `{python} wage_ratio` times that of the youngest age group, representing a difference of `{python} wage_difference`.
 
 
 ## Median wages increased across all age groups between `{python} n["first_year"]` and `{python} n["latest_year"]`
