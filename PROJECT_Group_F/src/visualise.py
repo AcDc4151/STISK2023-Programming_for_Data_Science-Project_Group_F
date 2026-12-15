@@ -38,46 +38,6 @@ def save_figure(fig: plt.Figure, path: Path, dpi: int = 200) -> Path:
     plt.close(fig)
     return path
 
-
-# ---------------------------------------------------------------- Graph 3
-
-def plot_gender_wage_box(monthly: pd.DataFrame) -> plt.Figure:
-    """Graph 3, distribution (owner: HENG JING HOE): monthly median wages by sex.
-
-    monthly is the table from analyse.gender_monthly: one row per month and sex.
-    Every month is also drawn as a point, so the reader sees what is inside each box.
-    """
-    groups = [monthly.loc[monthly["sex"] == sex, config.WAGE_COLUMN].to_numpy() for sex in SEXES]
-    positions = np.arange(1, len(SEXES) + 1)
-
-    fig, ax = plt.subplots(figsize=(8, 5))
-    boxes = ax.boxplot(groups, positions=positions, widths=0.5, patch_artist=True,
-                       showfliers=False,  # every value is already drawn as a point below
-                       medianprops={"color": "black", "linewidth": 2.2})
-
-    rng = np.random.default_rng(42)  # fixed seed: the same picture on every run
-    for sex, position, values, box in zip(SEXES, positions, groups, boxes["boxes"]):
-        box.set_facecolor((*SEX_COLOURS[sex], 0.30))
-        box.set_edgecolor(SEX_COLOURS[sex])
-        box.set_linewidth(1.5)
-        box.set_hatch(SEX_HATCHES[sex])
-        sideways = position + rng.uniform(-0.17, 0.17, values.size)  # spread points that overlap
-        ax.scatter(sideways, values, marker=SEX_MARKERS[sex], s=24, color=SEX_COLOURS[sex],
-                   edgecolor="black", linewidth=0.4, zorder=3)
-        median = np.median(values)
-        ax.annotate(f"Median\nRM{median:,.2f}".replace(".00", ""), xy=(position + 0.26, median),
-                    xytext=(6, 0), textcoords="offset points", va="center", fontsize=10)
-
-    ax.set_xticks(positions, [f"{SEX_LABELS[sex]}\n({values.size} months)" for sex, values in zip(SEXES, groups)])
-    ax.set_xlim(0.5, len(SEXES) + 0.75)
-    ax.set_ylabel("Monthly median wage (RM, not inflation-adjusted)")
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:,.0f}"))
-    ax.grid(axis="x", visible=False)
-    ax.text(0.0, -0.17, "Note: the vertical axis does not start at zero. Each point is one month's national median.",
-            transform=ax.transAxes, fontsize=9)
-    return fig
-
-
 # ---------------------------------------------------------------- Graphs 1, 2, 4 and 5
 # Each owner adds one plot_* function here. Matching tables are ready in src/analyse.py:
 #   Graph 1: gender_monthly(wages)      Graph 2: gap_by_year(wages, same_months_only=True)
@@ -131,6 +91,44 @@ def plot_gender_gap_by_year(gap_df: pd.DataFrame) -> plt.Figure:
         fontsize=9
     )
 
+    return fig
+
+# ---------------------------------------------------------------- Graph 3
+
+def plot_gender_wage_box(monthly: pd.DataFrame) -> plt.Figure:
+    """Graph 3, distribution (owner: HENG JING HOE): monthly median wages by sex.
+
+    monthly is the table from analyse.gender_monthly: one row per month and sex.
+    Every month is also drawn as a point, so the reader sees what is inside each box.
+    """
+    groups = [monthly.loc[monthly["sex"] == sex, config.WAGE_COLUMN].to_numpy() for sex in SEXES]
+    positions = np.arange(1, len(SEXES) + 1)
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    boxes = ax.boxplot(groups, positions=positions, widths=0.5, patch_artist=True,
+                       showfliers=False,  # every value is already drawn as a point below
+                       medianprops={"color": "black", "linewidth": 2.2})
+
+    rng = np.random.default_rng(42)  # fixed seed: the same picture on every run
+    for sex, position, values, box in zip(SEXES, positions, groups, boxes["boxes"]):
+        box.set_facecolor((*SEX_COLOURS[sex], 0.30))
+        box.set_edgecolor(SEX_COLOURS[sex])
+        box.set_linewidth(1.5)
+        box.set_hatch(SEX_HATCHES[sex])
+        sideways = position + rng.uniform(-0.17, 0.17, values.size)  # spread points that overlap
+        ax.scatter(sideways, values, marker=SEX_MARKERS[sex], s=24, color=SEX_COLOURS[sex],
+                   edgecolor="black", linewidth=0.4, zorder=3)
+        median = np.median(values)
+        ax.annotate(f"Median\nRM{median:,.2f}".replace(".00", ""), xy=(position + 0.26, median),
+                    xytext=(6, 0), textcoords="offset points", va="center", fontsize=10)
+
+    ax.set_xticks(positions, [f"{SEX_LABELS[sex]}\n({values.size} months)" for sex, values in zip(SEXES, groups)])
+    ax.set_xlim(0.5, len(SEXES) + 0.75)
+    ax.set_ylabel("Monthly median wage (RM, not inflation-adjusted)")
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:,.0f}"))
+    ax.grid(axis="x", visible=False)
+    ax.text(0.0, -0.17, "Note: the vertical axis does not start at zero. Each point is one month's national median.",
+            transform=ax.transAxes, fontsize=9)
     return fig
 
 # ---------------------------------------------------------------- Graph 4
@@ -238,5 +236,4 @@ def plot_age_year_heatmap(age_table: pd.DataFrame) -> plt.Figure:
     )
 
     fig.tight_layout()
-
     return fig
