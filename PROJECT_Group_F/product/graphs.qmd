@@ -33,7 +33,21 @@ source = json.loads((config.RAW_DIR / "MANIFEST.json").read_text(encoding="utf-8
 
 **Key numbers.** The overall median monthly wage of formal-sector employees `{python} n["change_word"]` from `{python} n["start_wage"]` in `{python} n["start_month"]` to `{python} n["latest_wage"]` in `{python} n["latest_month"]` (`{python} n["change_pct"]`, before inflation). The male median was higher than the female median in `{python} n["male_higher"]` months, with a typical gap of `{python} n["gap_rm"]` (`{python} n["gap_pct"]` of the male median).
 
-<!-- Graphs 1 and 2 will be inserted here. -->
+<!-- Graph 1 will be inserted here. -->
+
+## Gender wage gap narrowed between `{python} n["first_year"]` and `{python} n["latest_year"]`
+
+```{python}
+#| label: fig-gender-gap-year
+#| fig-cap: "Median gender wage gap among Malaysian citizens employed in the formal sector. Each bar represents the median of monthly wage gaps (male minus female) from January to June of each year to ensure comparable periods. Source: DOSM via data.gov.my (CC BY 4.0)."
+#| fig-alt: "Bar chart showing the median gender wage gap by year. The gap rises initially, remains unchanged across two consecutive years after declining, and reaches its lowest level in the latest year. All bars are positive, indicating higher male median wages."
+gap_table = analyse.gap_by_year(wages, same_months_only=True)
+peak_gap_year = int(gap_table["gap_median_rm"].idxmax())
+peak_gap = analyse.rm(gap_table["gap_median_rm"].max())
+fig = vz.plot_gender_gap_by_year(gap_table)
+```
+
+The median gender wage gap peaked at `{python} peak_gap` in `{python} peak_gap_year` and narrowed from `{python} n["first_gap_rm"]` in `{python} n["first_year"]` to `{python} n["latest_gap_rm"]` in `{python} n["latest_year"]`. The gap remained positive in every year, indicating that male median wages were generally higher than female median wages during the comparable months.
 
 ## Male monthly medians were higher than female, but the two distributions overlap
 

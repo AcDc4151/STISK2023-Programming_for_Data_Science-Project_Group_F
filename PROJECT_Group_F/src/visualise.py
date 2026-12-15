@@ -65,7 +65,7 @@ def plot_gender_gap_by_year(gap_df: pd.DataFrame) -> plt.Figure:
     for bar in bars:
         height = bar.get_height()
         ax.annotate(
-            f"RM{height:,.0f}",
+            f"RM{height:,.2f}".replace(".00", ""),
             xy=(bar.get_x() + bar.get_width() / 2, height),
             xytext=(0, 5),
             textcoords="offset points",
@@ -74,7 +74,6 @@ def plot_gender_gap_by_year(gap_df: pd.DataFrame) -> plt.Figure:
             fontsize=9
         )
 
-    ax.set_title("Gender wage gap narrowed from 2022 to 2026")
     ax.set_xlabel("Year")
     ax.set_ylabel("Median wage gap (male - female, RM)")
 
