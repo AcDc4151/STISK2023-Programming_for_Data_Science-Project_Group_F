@@ -21,8 +21,6 @@
   groups from 2022 to 2026.
 - Heatmap advantage: Makes wage patterns across age groups
   and years easier to identify using colour intensity.
-- Possible alternative to discuss: A multiple-line chart,
-  which could become crowded with eleven age groups.
 - Finding: Wages for employees aged 20–24 increased from
   RM1,500 in 2022 to RM1,927 in 2026 (28.5%).
 
