@@ -1,3 +1,0 @@
-sex,months,mean_rm,median_rm,std_rm,min_rm,q1_rm,q3_rm,max_rm,iqr_rm,lower_whisker_rm,upper_whisker_rm,outliers
-male,54,2777.59,2794.5,197.44,2400.0,2627.0,2900.0,3167.0,273.0,2400.0,3167.0,0
-female,54,2692.17,2700.0,212.61,2318.0,2504.5,2823.0,3120.0,318.5,2318.0,3120.0,0
