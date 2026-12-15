@@ -1,19 +1,18 @@
 # Contribution statement: `CHOH SIM YEN` (`310681`)
 
-Copy this file to `contribution_<matric>.md`. 150 to 250 words, written by you alone.
-
 **Role:** `Role 5: Product Lead`
+
 **My graph or panel:** `Graph 5: Monthly Median Wages by Age Group and Year`
 
 ## What I built
 
-- Developed plot_age_year_heatmap() in src/visualise.py using
-  Seaborn and Matplotlib.
-- Reused age_year_table() from src/analyse.py to obtain the
-  required wage data.
+- Developed plot_age_year_heatmap() in src/visualise.py.
 - Integrated Graph 5 into run_all.py and product/graphs.qmd.
-- Prepared the figure caption, alternative text and interpretation.
-- Updated README.md and the project proposal.
+- Prepared the caption, alternative text and numerical interpretation.
+- Updated README.md, technical checklist and project proposal.
+- Integrated all five graphs into the final Quarto graph page.
+- Finalised the page layout, findings, conclusion and data limitations.
+- Prepared the self-contained HTML product and final submission files.
 
 ## My graph or panel
 
@@ -29,13 +28,15 @@ Copy this file to `contribution_<matric>.md`. 150 to 250 words, written by you a
 
 ## What I reviewed
 
-- Reviewed the team's existing data processing pipeline.
-- Identified a SHA-256 checksum mismatch caused by CSV
-  line-ending conversion.
-- Restored the original LF line endings and retrieval timestamp.
-- Added .gitattributes to prevent similar issues.
-- Confirmed that all seven data checks and twenty-four
-  result verification checks passed.
+- Reviewed teammates' graph functions and pipeline integration.
+- Identified and resolved the CSV checksum mismatch.
+- Restored the original dataset retrieval timestamp.
+- Added .gitattributes to preserve consistent line endings.
+- Checked graph accuracy, captions, alternative text and interpretations.
+- Verified consistency between analytical outputs and the HTML product.
+- Conducted fresh-environment reproducibility testing.
+- Coordinated peer-run testing and addressed identified issues.
+- Verified the final project structure and submission requirements.
 
 ## A decision I can defend
 
