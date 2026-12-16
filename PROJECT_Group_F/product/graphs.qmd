@@ -126,11 +126,14 @@ From `{python} n["period_months"]` `{python} n["latest_year"]`, typical monthly 
 
 age_table = analyse.age_year_table(wages, same_months_only=True)
 
-first_year = age_table.columns.min()
-latest_year = age_table.columns.max()
+first_year = int(age_table.columns.min())
+latest_year = int(age_table.columns.max())
 
 age_count = len(age_table)
-increased_count = (age_table[latest_year] > age_table[first_year]).sum()
+
+increased_count = int(
+    (age_table[latest_year] > age_table[first_year]).sum()
+)
 
 start_wage = age_table.loc["20-24", first_year]
 latest_wage = age_table.loc["20-24", latest_year]
