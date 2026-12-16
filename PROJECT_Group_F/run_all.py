@@ -52,11 +52,11 @@ def main(render: bool = True) -> None:
     # Stage 5: graphs, saved as PNG files. The product page draws the same graphs
     # by calling the same functions, so the page and these files always agree.
     figures = {
+        "graph1_gender_wage_trend":visualise.plot_gender_wage_trend(analyse.gender_monthly(wages)),
         "graph2_gender_gap_by_year": visualise.plot_gender_gap_by_year(analyse.gap_by_year(wages, same_months_only=True)),
         "graph3_gender_wage_box": visualise.plot_gender_wage_box(analyse.gender_monthly(wages)),
         "graph4_age_median_wages": visualise.plot_age_median_wages(analyse.age_summary(wages)),
         "graph5_age_year_heatmap": visualise.plot_age_year_heatmap(analyse.age_year_table(wages, same_months_only=True)),
-        # Add Graphs 1
     }
     for name, fig in figures.items():
         visualise.save_figure(fig, config.FIGURES_DIR / f"{name}.png")

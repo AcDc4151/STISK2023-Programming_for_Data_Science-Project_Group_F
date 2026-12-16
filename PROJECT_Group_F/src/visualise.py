@@ -38,10 +38,55 @@ def save_figure(fig: plt.Figure, path: Path, dpi: int = 200) -> Path:
     plt.close(fig)
     return path
 
-# ---------------------------------------------------------------- Graphs 1, 2, 4 and 5
-# Each owner adds one plot_* function here. Matching tables are ready in src/analyse.py:
-#   Graph 1: gender_monthly(wages)      Graph 2: gap_by_year(wages, same_months_only=True)
-#   Graph 4: age_summary(wages)         Graph 5: age_year_table(wages)
+# ---------------------------------------------------------------- Graph 1
+def plot_gender_wage_trend(rows: pd.DataFrame) -> plt.Figure:
+    """Graph 1, trend (owner: HO JIA SYUEN):
+    monthly median wages for male and female employees.
+
+    rows is the table from analyse.gender_monthly(wages).
+    Each line represents the monthly median wage of one gender.
+    """
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+
+    # Draw one line for each gender.
+    for sex in SEXES:
+
+        group = rows.loc[
+            rows["sex"] == sex
+        ].sort_values("date")
+
+        ax.plot(
+            group["date"],
+            group["wages_median"],
+            label=SEX_LABELS[sex],
+            color=SEX_COLOURS[sex],
+            linestyle=SEX_LINE_STYLES[sex],
+            marker=SEX_MARKERS[sex],
+            markersize=4,
+            linewidth=1.8
+        )
+
+    # Axis labels and measurement unit.
+    ax.set_xlabel("Month")
+    ax.set_ylabel("Median monthly wage (RM)")
+
+    # Start from zero to avoid exaggerating wage differences.
+    ax.set_ylim(bottom=0)
+
+    # Format wage values with thousand separators.
+    ax.yaxis.set_major_formatter(
+        FuncFormatter(lambda x, _: f"{x:,.0f}")
+    )
+
+    # Identify the two gender groups.
+    ax.legend(loc="lower right")
+
+    # Improve date readability and spacing.
+    fig.autofmt_xdate()
+    fig.tight_layout()
+
+    return fig
 
 # ---------------------------------------------------------------- Graph 2
 def plot_gender_gap_by_year(gap_df: pd.DataFrame) -> plt.Figure:
