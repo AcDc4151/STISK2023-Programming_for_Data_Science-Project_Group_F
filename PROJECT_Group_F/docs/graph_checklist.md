@@ -5,8 +5,7 @@ Checked by `NAJMEE KAYEM` (role 4) on `16 Dec 2026`, and by a member of another 
 | Check                                                                                                                                           | Graph 1 | Graph 2 | Graph 3 | Graph 4 | Graph 5 |
 | :-------------------------------------------------------------------------------------------------- |:-----: | :-----: | :-----: | :-----: | :-----: |
 | The title (card title or heading) states the finding or the question it answers                                           |    ✓    |    ✓    |    ✓    |    ✓    |   ✓   |
-| The chart type suits the question (trend: line; comparison: bars; distribution: histogram or box plot; relationship: scatter)                     
-|  ✓    |    ✓    |    ✓    |    ✓    |    ✓    |
+| The chart type suits the question (trend: line; comparison: bars; distribution: histogram or box plot; relationship: scatter)                                                                                             |  ✓    |    ✓    |    ✓    |    ✓    |    ✓    |
 | Axes are labelled with units (RM, %, number of ...)                                                                                             |  ✓    |    ✓    |    ✓    |    ✓    |    ✓    |
 | Bar charts start at zero; any other cut axis is pointed out                                                                                                 |   ✓    |    ✓   |    ✓    |    ✓    |    ✓    |
 | No conclusion depends on colour alone (labels, line styles, patterns or markers too)                                              |  ✓    |    ✓    |    ✓    |    ✓    |    ✓    |

@@ -1,6 +1,6 @@
 # Data card
 
-Owner: `<HO JIA SYUEN 312523, role 1>`. Reviewed by: `<DING LEE ROU, role 2>`. Keep it to about one page. It describes the data you used, not your findings.
+Owner: `<HO JIA SYUEN 312523, role 1>`. Reviewed by: `<DING LEE ROU, role 2>`. 
 
 ## 1. Provenance
 
