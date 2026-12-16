@@ -33,7 +33,7 @@ source = json.loads((config.RAW_DIR / "MANIFEST.json").read_text(encoding="utf-8
 
 **Key numbers.** The overall median monthly wage of formal-sector employees `{python} n["change_word"]` from `{python} n["start_wage"]` in `{python} n["start_month"]` to `{python} n["latest_wage"]` in `{python} n["latest_month"]` (`{python} n["change_pct"]`, before inflation). The male median was higher than the female median in `{python} n["male_higher"]` months, with a typical gap of `{python} n["gap_rm"]` (`{python} n["gap_pct"]` of the male median).
 
-## Male median wages remained higher throughout the 54-month period
+## Male median wages remained higher throughout the `{python} n["months"]`-month period
 
 ```{python}
 #| label: fig-gender-wage-trend
@@ -60,17 +60,9 @@ last_date = trend_table.index[-1].strftime("%B %Y")
 fig = vz.plot_gender_wage_trend(gender_trend)
 ```
 
-Between `{python} first_date` and `{python} last_date`, the monthly
-median wage for male employees increased from `{python} first_male`
-to `{python} last_male`, while the monthly median wage for female
-employees increased from `{python} first_female` to
-`{python} last_female`.
+Between `{python} first_date` and `{python} last_date`, male median wages increased from `{python} first_male` to `{python} last_male`, while female median wages increased from `{python} first_female` to `{python} last_female`.
 
-Male employees recorded higher median wages in
-`{python} n["male_higher"]` months. Although both groups experienced
-monthly fluctuations, their overall wage trends were upward.
-These figures describe group-level median wages and cannot establish
-the reasons for the observed wage differences.
+Male median wages were higher in `{python} n["male_higher"]` months despite fluctuations in both groups.
 
 ## Gender wage gap narrowed between `{python} n["first_year"]` and `{python} n["latest_year"]`
 
@@ -131,17 +123,27 @@ From `{python} n["period_months"]` `{python} n["latest_year"]`, typical monthly 
 #| label: fig-age-year-heatmap
 #| fig-cap: "Median monthly wages by age group and year, formal sector, Malaysian citizens. Each cell shows the median of monthly median wages across comparable months. Darker colours indicate higher wages. Source: DOSM via data.gov.my (CC BY 4.0)."
 #| fig-alt: "Heatmap showing monthly median wages across age groups and years. Wages generally increase over time, with middle-aged employees recording higher wages than younger employees."
-fig = vz.plot_age_year_heatmap(analyse.age_year_table(wages, same_months_only=True))
+
+age_table = analyse.age_year_table(wages, same_months_only=True)
+
+first_year = age_table.columns.min()
+latest_year = age_table.columns.max()
+
+age_count = len(age_table)
+increased_count = (age_table[latest_year] > age_table[first_year]).sum()
+
+start_wage = age_table.loc["20-24", first_year]
+latest_wage = age_table.loc["20-24", latest_year]
+
+start_wage_text = analyse.rm(start_wage)
+latest_wage_text = analyse.rm(latest_wage)
+increase_pct = f"{(latest_wage - start_wage) / start_wage * 100:.1f}%"
+
+fig = vz.plot_age_year_heatmap(age_table)
 ```
 
-From `{python} n["period_months"]` `{python} n["latest_year"]`, the typical monthly median wage was `{python} n["age_20_24"]` for employees aged 20–24 and `{python} n["age_25_29"]` for those aged 25–29. These figures provide useful wage benchmarks for final-year students preparing to enter formal employment.
+Median wages increased across `{python} increased_count` of `{python} age_count` age groups between `{python} first_year` and `{python} latest_year`. Among employees aged 20–24, median wages rose from `{python} start_wage_text` to `{python} latest_wage_text` (`{python} increase_pct`), providing a useful benchmark for final-year students entering formal employment.
 
-## What this shows
-
-1. `{python} found[0]`
-2. `{python} found[1]`
-3. `{python} found[2]`
-4. `{python} found[3]`
 
 ## Conclusion
 
@@ -149,4 +151,4 @@ From `{python} n["period_months"]` `{python} n["latest_year"]`, the typical mont
 
 ## About the data
 
-Monthly formal sector wages by sex, ethnicity and age, `{python} source["publisher"]`, licence `{python} source["licence"]`, downloaded on `{python} source["retrieved_at_utc"][:10]` from the [data.gov.my catalogue](https://data.gov.my/data-catalogue/formal_wages). One row is the number of formal employees and their median monthly wage (RM) for one month and one demographic group. The data cover Malaysian citizens in the formal sector, January 2022 to June 2026, so they do not describe informal or self-employed workers. Wages are not adjusted for inflation, the latest 15 months may be revised, and the data show patterns, not causes. The data card in `docs/` lists every check, cleaning decision and limitation.
+Monthly formal sector wages by sex, ethnicity and age, `{python} source["publisher"]`, licence `{python} source["licence"]`, downloaded on `{python} source["retrieved_at_utc"][:10]` from the [data.gov.my catalogue](https://data.gov.my/data-catalogue/formal_wages). One row is the number of formal employees and their median monthly wage (RM) for one month and one demographic group. The data cover Malaysian citizens in the formal sector, January 2022 to June 2026, so they do not describe informal or self-employed workers. Wages are not adjusted for inflation, the latest `{python} analyse.REVISION_MONTHS` months may be revised, and the data show patterns, not causes. The data card in `docs/` lists every check, cleaning decision and limitation.
