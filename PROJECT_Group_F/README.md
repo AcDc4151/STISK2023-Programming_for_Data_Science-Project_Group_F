@@ -214,22 +214,22 @@ The project verifies the raw dataset against the recorded metadata before proces
 - Each record represents at most one demographic breakdown. The dataset does not support combined comparisons across gender, ethnicity and age within the same record.
 - Employee counts were rounded to the nearest hundred until December 2025, which may affect precise comparisons of employment figures.
 
-## Technical checklist: where our code does each item
+## Technical checklist
 
-| Course week | Item | Where (file and function) |
-|---|---|---|
-| 2 | Functions with docstrings | `src/analyse.py`, `age_year_table()` and `src/visualise.py`, `plot_age_year_heatmap()` and `save_figure()` |
-| 3–4 | NumPy calculation | `src/analyse.py`, `trend_numbers()` (`np.diff`, `np.where`, `np.polyfit`) and `gender_comparison()` (`np.corrcoef`) |
-| 5 | List or dictionary | `src/config.py`, `GROUP_ORDER` dictionary and `run_all.py`, `main()` (`figures` dictionary) |
-| 6 | Select, filter, sort and reshape | `src/analyse.py`, `select_series()` (`isin`, `sort_values`) and `gender_gap_monthly()` (`pivot`) |
-| 7 | Category type or table | `src/analyse.py`, `age_monthly()` (`pd.Categorical`) and `age_year_table()` (`pivot_table`) |
-| 8 | Loop or conditional statements and checks that stop the pipeline | `run_all.py`, `main()` (loops through tables and figures) and `src/load_check.py`, `stop_if_failed()` (`if`, `raise ValueError`) |
-| 9 | Read raw data, write processed data and outputs | `src/load_check.py`, `read_raw()` (`pd.read_csv`), `run_all.py`, `main()` (`to_csv`) and `src/analyse.py`, `save_analysis()` (`to_csv`, `write_text`) |
-| 10 | String methods or regular expression | `src/clean.py`, `clean()` (`str.strip`, `str.lower`) and `src/load_check.py`, `check_raw()` (`str.fullmatch` for date format validation) |
-| 11 | Descriptive statistics | `src/analyse.py`, `gender_distribution()` (`np.mean`, `np.percentile`, `np.std`, `np.min`, `np.max`) and `gender_comparison()` (`np.median`, `np.corrcoef`) |
-| 12 | Graphs saved to files | `src/visualise.py`, `plot_*()` functions and `save_figure()` (`fig.savefig`), called by `run_all.py` to save PNG figures |
-| 13 | Quarto document running Python code | `product/graphs.qmd` imports the project modules and executes analysis and visualisation functions |
-| 14 | Self-contained HTML built by `run_all.py` | `run_all.py`, `main()` (`subprocess.run` for Quarto rendering) and `product/graphs.qmd` (`embed-resources: true`) generate `product/graphs.html` |
+| Course week | Topic | Show at least one | Where our code does it (file and function) |
+|---|---|---|---|
+| 2 | Python basics | Functions with docstrings, each doing one job | `src/analyse.py` – `age_year_table()` prepares the age-year wage table. `src/visualise.py` – `plot_age_year_heatmap()` creates the heatmap and `save_figure()` saves figures to files. |
+| 3–4 | NumPy | A calculation on a NumPy array (`np.diff`, `np.where`, `np.percentile`, array arithmetic) | `src/analyse.py` – `trend_numbers()` uses `np.diff()`, `np.where()` and `np.polyfit()` to calculate wage changes and trends. `gender_comparison()` uses `np.corrcoef()` to calculate wage correlation. |
+| 5 | Lists and dictionaries | A list or dictionary that holds settings, labels or results | `src/config.py` – `GROUP_ORDER` stores demographic category ordering. `run_all.py` – `main()` uses the `figures` dictionary to store graph names and figure objects. |
+| 6 | DataFrames | Selecting, filtering and sorting, plus a merge, concat or reshape (`melt`, `pivot`) | `src/analyse.py` – `select_series()` selects, filters and sorts wage records using `isin()` and `sort_values()`. `gender_gap_monthly()` uses `pivot()` to reshape male and female wage records for comparison. |
+| 7 | Factors and tables | A category type, or `value_counts`, `crosstab`, `pivot_table` or `pd.cut` | `src/analyse.py` – `age_monthly()` uses `pd.Categorical()` to order age groups. `age_year_table()` uses `pivot_table()` to summarise median wages by age group and year. |
+| 8 | Control statements | A loop or `if` that is needed, and data checks that stop the pipeline when they fail | `run_all.py` – `main()` loops through analysis tables and figures. `src/load_check.py` – `check_raw()` performs data validation and `stop_if_failed()` uses `if` and `raise ValueError` to stop execution when a check fails. |
+| 9 | Input and output | Reading the raw files and writing the processed CSV and output tables | `src/load_check.py` – `read_raw()` reads the raw wage dataset using `pd.read_csv()`. `run_all.py` – `main()` writes the processed CSV using `to_csv()`. `src/analyse.py` – `save_analysis()` exports analysis results using `to_csv()` and `write_text()`. |
+| 10 | Strings | String methods or a regular expression on a text column | `src/clean.py` – `clean()` standardises text values using `str.strip()` and `str.lower()`. `src/load_check.py` – `check_raw()` uses `str.fullmatch()` to validate date formats. |
+| 11 | Statistics | Descriptive statistics that suit the data (median, percentage, spread, correlation) | `src/analyse.py` – `gender_distribution()` calculates the mean, percentiles, standard deviation, minimum and maximum of monthly median wages. `gender_comparison()` calculates the median wage gap and correlation using `np.median()` and `np.corrcoef()`. |
+| 12 | Graphics | Matplotlib or Seaborn graphs, saved to files | `src/visualise.py` – `plot_*()` functions create five graphs using Matplotlib and Seaborn. `save_figure()` uses `fig.savefig()` to save each graph as a PNG file through `run_all.py`. |
+| 13 | Reports | A Quarto document that runs your code | `product/graphs.qmd` imports and executes functions from `src/clean.py`, `src/analyse.py` and `src/visualise.py` to generate graphs, numerical findings and interpretations dynamically. |
+| 14 | Publishing | A self-contained HTML page built by `run_all.py` | `run_all.py` – `main()` uses `subprocess.run()` to render `product/graphs.qmd` through Quarto. The `embed-resources: true` setting generates the self-contained HTML graph page at `product/graphs.html`. |
 
 ## Reproducibility
 
