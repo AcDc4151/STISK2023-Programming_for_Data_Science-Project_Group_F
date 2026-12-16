@@ -58,7 +58,7 @@ No. The dataset contains aggregated statistical information and does not include
 ---------------------------------------------------------------
 ```
  GRAPH 1: Median Monthly Wage Trends by Gender
-          Line Chart                                    Q1 & Q2
+          Line Chart                                  Q1 & Q2
 
  GRAPH 2: Gender Wage Gap by Year
           Bar Chart (RM)                                  Q2
@@ -70,12 +70,12 @@ No. The dataset contains aggregated statistical information and does not include
           Horizontal Bar Chart                            Q2
 
  GRAPH 5: Wage Trends Across Age Groups and Years
-          Heatmap                                       Q1 & Q2
+          Heatmap                                     Q1 & Q2
 ```
 ---------------------------------------------------------------
 ```
  WHAT THIS SHOWS
- Four key numerical findings                            Q1 & Q2
+ Four key numerical findings                          Q1 & Q2
 
  CONCLUSION
  Wage benchmarks for final-year university students
