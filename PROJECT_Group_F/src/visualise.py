@@ -262,7 +262,6 @@ def plot_age_year_heatmap(age_table: pd.DataFrame) -> plt.Figure:
         ax=ax
     )
 
-    ax.set_title("Monthly median wages by age group and year")
     ax.set_xlabel("Year")
     ax.set_ylabel("Age group (years)")
 
