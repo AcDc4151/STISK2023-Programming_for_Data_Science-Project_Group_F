@@ -33,7 +33,44 @@ source = json.loads((config.RAW_DIR / "MANIFEST.json").read_text(encoding="utf-8
 
 **Key numbers.** The overall median monthly wage of formal-sector employees `{python} n["change_word"]` from `{python} n["start_wage"]` in `{python} n["start_month"]` to `{python} n["latest_wage"]` in `{python} n["latest_month"]` (`{python} n["change_pct"]`, before inflation). The male median was higher than the female median in `{python} n["male_higher"]` months, with a typical gap of `{python} n["gap_rm"]` (`{python} n["gap_pct"]` of the male median).
 
-<!-- Graph 1 will be inserted here. -->
+## Male median wages remained higher throughout the 54-month period
+
+```{python}
+#| label: fig-gender-wage-trend
+#| fig-cap: "Monthly median wages of male and female Malaysian citizens employed in the formal sector, January 2022 to June 2026. Each point represents the median wage for one month. Source: DOSM via data.gov.my (CC BY 4.0)."
+#| fig-alt: "Line chart comparing monthly median wages of male and female formal-sector employees from January 2022 to June 2026. Both lines show an overall upward trend with monthly fluctuations. The male line remains above the female line throughout the period."
+
+gender_trend = analyse.gender_monthly(wages)
+
+trend_table = gender_trend.pivot(
+    index="date",
+    columns="sex",
+    values="wages_median"
+).sort_index()
+
+first_male = analyse.rm(trend_table["male"].iloc[0])
+last_male = analyse.rm(trend_table["male"].iloc[-1])
+
+first_female = analyse.rm(trend_table["female"].iloc[0])
+last_female = analyse.rm(trend_table["female"].iloc[-1])
+
+first_date = trend_table.index[0].strftime("%B %Y")
+last_date = trend_table.index[-1].strftime("%B %Y")
+
+fig = vz.plot_gender_wage_trend(gender_trend)
+```
+
+Between `{python} first_date` and `{python} last_date`, the monthly
+median wage for male employees increased from `{python} first_male`
+to `{python} last_male`, while the monthly median wage for female
+employees increased from `{python} first_female` to
+`{python} last_female`.
+
+Male employees recorded higher median wages in
+`{python} n["male_higher"]` months. Although both groups experienced
+monthly fluctuations, their overall wage trends were upward.
+These figures describe group-level median wages and cannot establish
+the reasons for the observed wage differences.
 
 ## Gender wage gap narrowed between `{python} n["first_year"]` and `{python} n["latest_year"]`
 
