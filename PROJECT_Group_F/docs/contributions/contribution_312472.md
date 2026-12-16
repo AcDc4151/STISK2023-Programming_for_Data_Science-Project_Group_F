@@ -1,21 +1,19 @@
 # Contribution statement: `HENG JING HOE` (`312472`)
 
-Copy this file to `contribution_<matric>.md`. 150 to 250 words, written by you alone.
-
-**Role:** `Role 3: Analysis lead`  **My graph or panel:** `<title>`
+**Role:** `Role 3: Analysis lead`  **My graph or panel:** `Graph 3: Distribution of monthly median wages by sex (box plot)`
 
 ## What I built
 
-<!-- Your stage and your graph: the functions you wrote, with file names, and what each does. -->
+I wrote `src/analyse.py`. It selects the published overall, male and female series and builds the summary tables, key numbers and findings used on the graph page, including the tables behind Graphs 2, 4 and 5. NumPy does the main calculations: `np.diff` and `np.polyfit` for the trend, `np.percentile` for quartiles and `np.corrcoef` for the male–female relationship. I also wrote `src/verify.py`, which recalculates 24 key results from the raw file and stops the pipeline if any differ, and `plot_gender_wage_box` in `src/visualise.py`.
 
 ## My graph or panel
 
-<!-- The question it answers, why you chose this chart type, one alternative you rejected, and what the graph shows (with the number). -->
+Graph 3 answers Q2. A box plot compares the centre and spread of two groups at once; I rejected a violin plot because its quartiles are harder to read. Every month is also drawn as a point. The male median was RM2,794.50 and the female RM2,700, with no outliers.
 
 ## What I reviewed
 
-<!-- The teammate's work you reviewed: what you checked, the most important problem you found, and what changed. -->
+I reviewed all five graphs and checked every number in their text against `outputs/tables/`; all matched. For example, Graph 4's peak of RM4,050 at ages 45–49 is 2.38 times the RM1,700 for under-20s. The most important problem was that the page first rendered the starter kit's fuel example, so `run_all.py` failed. We switched to `graphs.qmd` and removed the example.
 
 ## A decision I can defend
 
-<!-- One cleaning, analysis or design decision, the alternative, and why yours is better. Include one limitation of your choice. -->
+I compared the same months instead of whole years, because December was above November in all four full years and 2026 has only six months. A limitation is that January–June comparisons leave out July–December.
